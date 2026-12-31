@@ -46,7 +46,7 @@
     --ink: #142f4b;
     --teal: #086e70;
     --rule: #d9e2df;
-    background: #fcfbf8;
+    background: linear-gradient(120deg, #e8effa, #fbfcff 48%, #e7f6f4);
     color: #344656;
     font: 17px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     padding-bottom: 0;
@@ -68,10 +68,10 @@
   }
   body:has(#new-and-recent-events) .greedy-nav .visible-links a:before,
   body:has(#new-and-recent-events) .greedy-nav button { background: var(--teal); }
-  body:has(#new-and-recent-events) #main { margin-top: 56px; }
+  body:has(#new-and-recent-events) #main { margin-top: 40px; }
   body:has(#new-and-recent-events) .sidebar { opacity: 1; }
   body:has(#new-and-recent-events) .sidebar .author__avatar img {
-    width: 100%; max-width: 208px; border: 0; padding: 0;
+    width: 100%; max-width: 100%; border: 0; padding: 0;
     border-radius: 14px; box-shadow: 0 5px 18px #142f4b12;
   }
   body:has(#new-and-recent-events) .sidebar .author__name { font: bold 29px/1.2 Georgia, serif; color: var(--ink); margin: 18px 0 8px; }
@@ -83,10 +83,14 @@
     font: bold 30px/1.2 Georgia, serif;
     color: var(--ink); letter-spacing: -.025em; margin: 40px 0 20px;
   }
-  body:has(#new-and-recent-events) .page__title { font-size: 48px; margin: 0 0 20px; }
+  body:has(#new-and-recent-events) .page__title { font-size: 54px; margin: 0 0 26px; padding: 48px 36px;
+    color: white; border-radius: 22px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20520%20200%22%20fill%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%3E%3Cstop%20stop-color%3D%22%2357dfdf%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%2378ede3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b6afff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22url(%23a)%22%20stroke-width%3D%22.85%22%20opacity%3D%22.72%22%3E%3Cpath%20d%3D%22M0%20165%20C175%20260%20220%20-130%20360%2087%20S520%20120%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20163%20C175%20252%20220%20-116%20360%2090%20S520%20113%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20161%20C175%20244%20220%20-102%20360%2093%20S520%20106%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20159%20C175%20236%20220%20-88%20360%2096%20S520%2099%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20157%20C175%20228%20220%20-74%20360%2099%20S520%2092%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20155%20C175%20220%20220%20-60%20360%20102%20S520%2085%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20153%20C175%20212%20220%20-46%20360%20105%20S520%2078%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20151%20C175%20204%20220%20-32%20360%20108%20S520%2071%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20149%20C175%20196%20220%20-18%20360%20111%20S520%2064%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20147%20C175%20188%20220%20-4%20360%20114%20S520%2057%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20145%20C175%20180%20220%2010%20360%20117%20S520%2050%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20143%20C175%20172%20220%2024%20360%20120%20S520%2043%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20141%20C175%20164%20220%2038%20360%20123%20S520%2036%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20139%20C175%20156%20220%2052%20360%20126%20S520%2029%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20137%20C175%20148%20220%2066%20360%20129%20S520%2022%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20135%20C175%20140%20220%2080%20360%20132%20S520%2015%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20133%20C175%20132%20220%2094%20360%20135%20S520%208%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20131%20C175%20124%20220%20108%20360%20138%20S520%201%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20129%20C175%20116%20220%20122%20360%20141%20S520%20-6%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20127%20C175%20108%20220%20136%20360%20144%20S520%20-13%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20125%20C175%20100%20220%20150%20360%20147%20S520%20-20%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20123%20C175%2092%20220%20164%20360%20150%20S520%20-27%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20121%20C175%2084%20220%20178%20360%20153%20S520%20-34%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20119%20C175%2076%20220%20192%20360%20156%20S520%20-41%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20117%20C175%2068%20220%20206%20360%20159%20S520%20-48%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20115%20C175%2060%20220%20220%20360%20162%20S520%20-55%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20113%20C175%2052%20220%20234%20360%20165%20S520%20-62%20580%2045%22%2F%3E%3Cpath%20d%3D%22M0%20111%20C175%2044%20220%20248%20360%20168%20S520%20-69%20580%2045%22%2F%3E%3C%2Fg%3E%3Cpath%20stroke%3D%22%23ffd696%22%20d%3D%22M75%20200%20Q210%20185%20300%2078%20T530%2070%22%2F%3E%3Cg%20fill%3D%22%23ffdf9e%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2278%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22415%22%20cy%3D%22143%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%2247%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right center / auto 100% no-repeat,
+      linear-gradient(115deg, #101c40 20%, #174c68 70%, #343670);
+    box-shadow: 0 14px 32px rgba(24, 47, 83, .14); }
   body:has(#new-and-recent-events) .page__title:before {
     content: ""; display: block; width: 46px; height: 4px;
-    background: var(--teal); margin-bottom: 16px;
+    background: #ffda91; margin-bottom: 12px;
   }
   body:has(#new-and-recent-events) .page__content p { font-size: 18px; line-height: 1.8; }
   body:has(#new-and-recent-events) .page__content a[href],
@@ -106,13 +110,23 @@
   }
   body:has(#new-and-recent-events) #more + ul { display: flex; gap: 12px; flex-wrap: wrap; }
   body:has(#new-and-recent-events) #more + ul li { margin: 0; }
-  body:has(#new-and-recent-events) #more + ul a { display: block; background: #e7f2ef; padding: 9px 16px; border-radius: 7px; font-size: 15px; text-decoration: none; }
+  body:has(#new-and-recent-events) #more + ul a { display: block; background: white; border: 1px solid #bdd8da; padding: 9px 16px; border-radius: 7px; font-size: 15px; text-decoration: none; }
   body:has(#new-and-recent-events) .page__footer { position: static; background: #eff3f2; color: #536571; border-color: var(--rule); }
+  body:has(#new-and-recent-events) .page__content a:not([href]) { color: inherit !important; }
+  body:has(#new-and-recent-events) .page__content h1:after {
+    content: ""; display: inline-block; vertical-align: middle;
+    width: 42px; height: 2px; margin-left: 15px; background: #cd953c;
+  }
+  body:has(#new-and-recent-events) #more + ul a:hover { background: #dbf4ef; }
   @media (min-width: 57.8125em) {
-    body:has(#new-and-recent-events) #main { display: grid; grid-template-columns: 24% 69%; gap: 7%; align-items: start; }
+    body:has(#new-and-recent-events) #main { display: grid; grid-template-columns: 25% 70%; gap: 5%; align-items: start; }
     body:has(#new-and-recent-events) #main:after { display: none; }
     body:has(#new-and-recent-events) #main .sidebar,
   body:has(#new-and-recent-events) #main .page { width: auto; padding: 0; margin: 0; min-width: 0; }
+    body:has(#new-and-recent-events) #main .sidebar {
+      background: white; border-radius: 22px; padding: 18px 18px 24px;
+      box-shadow: 0 15px 48px rgba(27, 58, 95, .10);
+    }
     body:has(#new-and-recent-events) .sidebar .author__urls { border-top: 1px solid var(--rule); padding-top: 16px; }
   }
   @media (max-width: 57.8124em) {
@@ -124,7 +138,7 @@
     body:has(#new-and-recent-events) .sidebar .author__bio { font-size: 13px; margin: 0; line-height: 1.45; }
     body:has(#new-and-recent-events) .sidebar .author__avatar img { min-width: 64px; }
     body:has(#new-and-recent-events) .greedy-nav .visible-links li:first-child a { font-size: 17px; }
-    body:has(#new-and-recent-events) .page__title { font-size: 36px; }
+    body:has(#new-and-recent-events) .page__title { font-size: 36px; padding: 24px 18px; background-size: 76% auto, cover; }
     body:has(#new-and-recent-events) .page__content h1 { font-size: 25px; }
     body:has(#new-and-recent-events) .page__content p { font-size: 16px; line-height: 1.7; }
   }
