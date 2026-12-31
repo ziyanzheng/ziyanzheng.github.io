@@ -1,5 +1,5 @@
 {% assign cv_source = site.pages | where: "url", "/cv/" | first %}
-{% assign travel_line = cv_source.content | split: "旅迹到访" | last | split: "</li>" | first | newline_to_br | split: "<br />" | first %}
+{% assign travel_line = cv_source.travel %}
 <style>
 @media screen {
 body.atlas-page {--ink:#142742;--teal:#096969;--rule:#d9e6eb;background:linear-gradient(155deg,#dceaff,transparent 650px),#f6f8fc;color:#32465c;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:0}
@@ -67,7 +67,22 @@ body.atlas-page #main .page__title {font-size:36px}
 #atlas footer {gap:8px}
 }
 }
-@media print {#atlas,.atlas-index {display:none}}
+@media screen {
+.atlas-page #main .archive {counter-reset:chapter}
+.atlas-page #main .archive > h1[id] {display:flex;align-items:baseline;gap:14px;letter-spacing:-.025em;counter-increment:chapter}
+.atlas-page #main .archive > h1[id]:before {content:counter(chapter,decimal-leading-zero);font:600 14px monospace;color:#167678;letter-spacing:.05em}
+.atlas-page #main .archive > h2 {display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;margin:26px 0 8px;padding:0;border:0;color:#173756;font:650 19px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.atlas-page #main .archive > h2 + ul {border-left:2px solid #c3deda;padding-left:28px;margin:8px 0 24px}
+.atlas-page #main .archive > h2 code {background:#dceeea;white-space:nowrap}
+.atlas-page #main .archive li {margin-bottom:8px}
+.atlas-page #main .archive .cv-papers {list-style:none;padding:0}
+.atlas-page #main .archive .cv-papers > li {background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:12px}
+.atlas-page #main .archive .archive__item-title {margin:0 0 8px;font-size:18px;line-height:1.4}
+.atlas-page .atlas-index a:hover,.atlas-page .atlas-index a:focus {background:#115763;color:white}
+.atlas-page .archive #travel + #atlas {margin:18px 0 26px}
+.atlas-page .archive #atlas + p {line-height:2.2}
+}
+@media print {h1,h2 {break-after:avoid} li {break-inside:avoid}#atlas,.atlas-index {display:none}}
 </style>
 <section id="atlas" data-travel="{{ travel_line | strip | escape }}" aria-label="Travel atlas" hidden>
 <header><div><small>Travel atlas</small><h2>World footprints</h2></div><select aria-label="Filter by year"><option value="">All years</option></select></header>
@@ -87,11 +102,11 @@ const name=m[1].replace(/^\s*中国所有34个省级行政区/,'China').replace(
 return {name,dates:m[2],years:m[2].split(',').flatMap(part=>{const [a,b]=part.split('-').map(Number);return Array.from({length:(b||a)-a+1},(_,i)=>a+i);})};
 }).filter(d=>coords[d.name]);
 if(!data.length)return;
-if(home){home.querySelector('p').after(box);}
+if(home && !cv){home.querySelector('p').after(box);}
 else if(cv){
 const nav=document.createElement('nav');nav.className='atlas-index';nav.setAttribute('aria-label','CV sections');
-cv.querySelectorAll('h1[id]').forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;nav.append(a);});
-cv.querySelector('.page__title').after(nav,box);
+cv.querySelectorAll(':scope > h1[id]').forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;nav.append(a);});
+cv.querySelector('.page__title').after(nav);cv.querySelector('#travel').after(box);
 }else return;
 const ctx=box.querySelector('canvas').getContext('2d');
 const grad=ctx.createLinearGradient(0,0,1440,500);grad.addColorStop(0,'#719bc8');grad.addColorStop(.65,'#6cbfbd');grad.addColorStop(1,'#70a4c0');ctx.fillStyle=grad;
